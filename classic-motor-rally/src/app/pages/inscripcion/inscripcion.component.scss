@@ -1,1 +1,149 @@
-// Estilos específicos de la página Inscripción (próxima fase)
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.registration {
+  padding-block: $space-xl $space-3xl;
+}
+
+.registration-form,
+.form-confirm,
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.form-block {
+  margin: 0;
+  border: 1px solid $color-border-subtle;
+}
+
+.form-block__legend {
+  padding: 0 $space-xs;
+  margin-bottom: $space-md;
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-racing-green-dark;
+}
+
+.form-block__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-md;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-lg;
+  }
+}
+
+.form-confirm__check {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+  cursor: pointer;
+}
+
+.form-confirm__input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 2px;
+  accent-color: $color-racing-green;
+  cursor: pointer;
+}
+
+.form-confirm__text {
+  font-size: $text-sm;
+  color: $color-ink;
+}
+
+.form-confirm__actions,
+.receipt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+// Resguardo oficial
+.receipt__head {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid $color-border-subtle;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.receipt__title {
+  margin: $space-xs 0 0;
+}
+
+.receipt__ref-box {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  background-color: $color-racing-green-dark;
+  color: $color-parchment;
+}
+
+.receipt__ref-label {
+  font-size: $text-xs;
+  color: $color-chrome;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.receipt__ref {
+  font-size: $text-lg;
+  font-weight: 600;
+  color: $color-surface;
+}
+
+.receipt__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-sm;
+  margin: 0;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.receipt__item {
+  padding: $space-sm;
+  border-radius: $radius-sm;
+  background-color: $color-parchment;
+  border: 1px solid $color-border-subtle;
+}
+
+.receipt__term {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
+
+.receipt__value {
+  margin: $space-2xs 0 0;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-racing-green-dark;
+}
+
+.receipt__timestamp {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
