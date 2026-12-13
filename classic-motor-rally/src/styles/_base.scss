@@ -17,6 +17,21 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+:root {
+  --color-racing-green: #{$color-racing-green};
+  --color-racing-green-dark: #{$color-racing-green-dark};
+  --color-burgundy: #{$color-burgundy};
+  --color-leather: #{$color-leather};
+  --color-chrome: #{$color-chrome};
+  --color-parchment: #{$color-parchment};
+  --color-surface: #{$color-surface};
+  --color-ink: #{$color-ink};
+  --color-ink-muted: #{$color-ink-muted};
+  --color-success: #{$color-success};
+  --color-error: #{$color-error};
+  --color-focus: #{$color-focus};
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -240,6 +255,27 @@ summary:focus-visible,
   box-shadow: none;
 }
 
+.btn--primary.btn--state-hover {
+  background-color: $color-racing-green-dark;
+  border-color: $color-racing-green-dark;
+  color: $color-surface;
+}
+
+.btn--secondary.btn--state-hover {
+  background-color: $color-burgundy-dark;
+  border-color: $color-burgundy-dark;
+  color: $color-surface;
+}
+
+.btn--outline.btn--state-hover {
+  background-color: $color-racing-green;
+  color: $color-surface;
+}
+
+.btn--state-focus {
+  @include focus-ring;
+}
+
 // ==========================================================================
 // Badges reutilizables (BEM)
 // ==========================================================================
@@ -386,6 +422,84 @@ summary:focus-visible,
 .alert--error {
   border-left-color: $color-error;
   background-color: $color-error-tint;
+}
+
+// ==========================================================================
+// Tarjeta editorial reutilizable (BEM)
+// ==========================================================================
+.card {
+  overflow: hidden;
+  background-color: $color-surface;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+}
+
+.card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 11.5rem;
+  padding: $space-lg;
+  background: linear-gradient(135deg, $color-racing-green-dark, $color-racing-green);
+  color: $color-parchment;
+}
+
+.card__dorsal {
+  position: absolute;
+  top: $space-md;
+  left: $space-md;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  border: 2px solid $color-leather;
+  color: $color-racing-green-dark;
+  font-weight: 600;
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-sm;
+  padding: $space-lg;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.card__title,
+.card__text {
+  margin: 0;
+}
+
+.card__text {
+  font-size: $text-sm;
+  color: $color-ink-muted;
+}
+
+.card__specs {
+  margin: 0 0 $space-xs;
+  font-size: $text-xs;
+  color: $color-racing-green;
+}
+
+// ==========================================================================
+// Panel contenedor reutilizable (BEM)
+// ==========================================================================
+.panel {
+  padding: $space-lg;
+  background-color: $color-surface;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
 }
 
 // ==========================================================================

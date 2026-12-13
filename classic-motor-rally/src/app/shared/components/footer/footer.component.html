@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <section class="site-footer__brand" aria-labelledby="footer-club-heading">
+      <h2 id="footer-club-heading" class="site-footer__heading">Asociación Classic Motor Club</h2>
+      <p class="site-footer__description">
+        Organizadores del I Rally &amp; Concentración Histórica Classic Motor. Preservando el
+        patrimonio automovilístico, la regularidad clásica y la cultura del motor histórico desde
+        nuestra sede social.
+      </p>
+      <p class="site-footer__meta text-mono">FEVA · Regularidad Histórica Pre-1985</p>
+    </section>
+
+    <nav class="site-footer__nav" aria-label="Enlaces rápidos del pie de página">
+      <h2 class="site-footer__heading">Enlaces rápidos</h2>
+      <ul class="site-footer__list">
+        @for (enlace of enlacesRapidos; track enlace.ruta) {
+          <li>
+            <a class="site-footer__link" [routerLink]="enlace.ruta">
+              {{ enlace.etiqueta }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <section class="site-footer__contact" aria-labelledby="footer-contact-heading">
+      <h2 id="footer-contact-heading" class="site-footer__heading">Secretaría del Rally</h2>
+      <p class="site-footer__detail">Parque Cerrado · Plaza Mayor Histórica</p>
+      <p class="site-footer__detail">Horario de verificaciones: 08:00 – 10:00 h</p>
+      <p class="site-footer__detail text-mono">secretaria&#64;classicmotorclub.es</p>
+    </section>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="site-footer__bottom-inner container">
+      <p class="site-footer__copy">
+        &copy; {{ anio }} Asociación Classic Motor Club · I Rally &amp; Concentración Histórica
+        Classic Motor.
+      </p>
+      <p class="site-footer__edition text-mono">Edición {{ anio }}</p>
+    </div>
+  </div>
+</footer>

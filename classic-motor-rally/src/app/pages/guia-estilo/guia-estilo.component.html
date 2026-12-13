@@ -1,0 +1,401 @@
+<article class="style-guide container">
+  <header class="style-guide__hero">
+    <span class="badge badge--leather">Sistema de Diseño · Fase 1</span>
+    <h1>Guía de Estilo Classic Motor</h1>
+    <p class="style-guide__lead">
+      Referencia viva e interactiva de tokens cromáticos, jerarquía tipográfica, estados de
+      interacción accesibles y componentes base para el I Rally &amp; Concentración Histórica
+      Classic Motor.
+    </p>
+  </header>
+
+  <!-- 1. Paleta cromática -->
+  <section class="style-guide__section" aria-labelledby="titulo-paleta">
+    <div class="style-guide__section-head">
+      <h2 id="titulo-paleta">1. Paleta cromática</h2>
+      <p class="style-guide__hint">
+        Todos los colores están centralizados en <code>src/styles/_variables.scss</code>. Pulsa
+        cualquier muestra para copiar su código HEX.
+      </p>
+      @if (tokenCopiado(); as copiado) {
+        <p class="style-guide__feedback text-mono" role="status" aria-live="polite">
+          Copiado: {{ copiado }}
+        </p>
+      }
+    </div>
+
+    <div class="swatch-grid">
+      @for (color of paleta; track color.clave) {
+        <button
+          type="button"
+          class="panel swatch"
+          (click)="copiarHex(color)"
+          [attr.aria-label]="'Copiar color ' + color.nombre + ' ' + color.hex"
+        >
+          <span
+            class="swatch__preview"
+            [style.background-color]="'var(--color-' + color.clave + ')'"
+          >
+            <span class="swatch__hex text-mono" [class.swatch__hex--dark]="color.claro">
+              {{ color.hex }}
+            </span>
+          </span>
+          <span class="swatch__body">
+            <span class="swatch__name">{{ color.nombre }}</span>
+            <code class="swatch__token">{{ color.token }}</code>
+            <span class="swatch__usage">{{ color.uso }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- 2. Jerarquía tipográfica -->
+  <section class="style-guide__section" aria-labelledby="titulo-tipografia">
+    <div class="style-guide__section-head">
+      <h2 id="titulo-tipografia">2. Jerarquía tipográfica</h2>
+      <p class="style-guide__hint">
+        Combinación editorial clásica con serif de alto contraste, sans-serif legible y monoespaciada
+        técnica para dorsales, cronometraje y fichas mecánicas.
+      </p>
+    </div>
+
+    <div class="type-families">
+      @for (familia of tipografiaMeta; track familia.etiqueta) {
+        <article class="panel type-families__card">
+          <span class="badge">{{ familia.etiqueta }}</span>
+          <p class="type-families__token text-mono">{{ familia.fuente }}</p>
+          <p class="type-families__spec">{{ familia.especificacion }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="panel type-specimen">
+      <div class="type-specimen__row">
+        <span class="type-specimen__label text-mono">H1 · $font-display</span>
+        <p class="type-specimen__h1">I Rally &amp; Concentración Histórica Classic Motor</p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-specimen__label text-mono">H2 · $font-display</span>
+        <h2 class="type-specimen__sample">Parque Cerrado y Verificaciones Técnicas</h2>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-specimen__label text-mono">H3 · $font-display</span>
+        <h3 class="type-specimen__sample">Tramo Cronometrado Puerto de la Cruz Verde</h3>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-specimen__label text-mono">H4 · $font-display</span>
+        <h4 class="type-specimen__sample">Reglamento FEVA · Categoría Regularidad Sport</h4>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-specimen__label text-mono">Párrafo · $font-body</span>
+        <p class="type-specimen__body">
+          La prueba reúne vehículos históricos matriculados hasta 1985 en un recorrido de regularidad
+          controlada por carreteras de montaña, priorizando la precisión de paso, la conservación
+          mecánica y el espíritu de club clásico.
+        </p>
+      </div>
+      <div class="type-specimen__row">
+        <span class="type-specimen__label text-mono">Técnico · $font-mono</span>
+        <p class="type-specimen__mono text-mono">
+          DORSAL #01 · 6 CIL. EN LÍNEA · 3.781 CC · 265 CV · MEDIA 49.9 KM/H
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Botones y estados -->
+  <section class="style-guide__section" aria-labelledby="titulo-botones">
+    <div class="style-guide__section-head">
+      <h2 id="titulo-botones">3. Botones y estados interactivos</h2>
+      <p class="style-guide__hint">
+        Variantes <code>.btn--primary</code>, <code>.btn--secondary</code>,
+        <code>.btn--outline</code> y <code>.btn--disabled</code> en estado normal,
+        <code>:hover</code>, <code>:focus-visible</code> y deshabilitado. Puedes navegar con
+        <kbd>Tab</kbd> o pulsarlos en vivo.
+      </p>
+      <p class="style-guide__feedback text-mono" role="status" aria-live="polite">
+        {{ interaccionBoton() }}
+      </p>
+    </div>
+
+    <div class="button-matrix">
+      <div class="panel button-matrix__group">
+        <h3 class="button-matrix__title">Normal (interactivo)</h3>
+        <div class="button-matrix__row">
+          <button
+            type="button"
+            class="btn btn--primary"
+            (click)="registrarAccion('Primario (.btn--primary)')"
+          >
+            Inscribir vehículo
+          </button>
+          <button
+            type="button"
+            class="btn btn--secondary"
+            (click)="registrarAccion('Secundario (.btn--secondary)')"
+          >
+            Ver reglamento
+          </button>
+          <button
+            type="button"
+            class="btn btn--outline"
+            (click)="registrarAccion('Outline (.btn--outline)')"
+          >
+            Explorar catálogo
+          </button>
+        </div>
+      </div>
+
+      <div class="panel button-matrix__group">
+        <h3 class="button-matrix__title">Estado :hover (muestra visual + real)</h3>
+        <div class="button-matrix__row">
+          <button
+            type="button"
+            class="btn btn--primary btn--state-hover"
+            (click)="registrarAccion('Hover Primario')"
+          >
+            Primario hover
+          </button>
+          <button
+            type="button"
+            class="btn btn--secondary btn--state-hover"
+            (click)="registrarAccion('Hover Secundario')"
+          >
+            Secundario hover
+          </button>
+          <button
+            type="button"
+            class="btn btn--outline btn--state-hover"
+            (click)="registrarAccion('Hover Outline')"
+          >
+            Outline hover
+          </button>
+        </div>
+      </div>
+
+      <div class="panel button-matrix__group">
+        <h3 class="button-matrix__title">Estado :focus-visible (anillo $color-focus)</h3>
+        <div class="button-matrix__row">
+          <button
+            type="button"
+            class="btn btn--primary btn--state-focus"
+            (click)="registrarAccion('Focus Primario')"
+          >
+            Primario foco
+          </button>
+          <button
+            type="button"
+            class="btn btn--secondary btn--state-focus"
+            (click)="registrarAccion('Focus Secundario')"
+          >
+            Secundario foco
+          </button>
+          <button
+            type="button"
+            class="btn btn--outline btn--state-focus"
+            (click)="registrarAccion('Focus Outline')"
+          >
+            Outline foco
+          </button>
+        </div>
+      </div>
+
+      <div class="panel button-matrix__group">
+        <h3 class="button-matrix__title">Estado deshabilitado (.btn--disabled / disabled)</h3>
+        <div class="button-matrix__row">
+          <button type="button" class="btn btn--primary btn--disabled" disabled>
+            Cupo completo
+          </button>
+          <button type="button" class="btn btn--secondary" disabled>
+            Tramo cerrado
+          </button>
+          <button type="button" class="btn btn--outline btn--disabled" disabled>
+            No disponible
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Componentes base en vivo -->
+  <section class="style-guide__section" aria-labelledby="titulo-componentes">
+    <div class="style-guide__section-head">
+      <h2 id="titulo-componentes">4. Componentes base en vivo</h2>
+      <p class="style-guide__hint">
+        Tarjeta editorial de vehículo, badges de categoría, campos de formulario con validación
+        interactiva y bloque de alerta.
+      </p>
+    </div>
+
+    <div class="components-grid">
+      <!-- Tarjeta de ejemplo -->
+      <article class="card">
+        <div class="card__media">
+          <span class="card__dorsal text-mono">01</span>
+          <svg
+            class="style-guide__silhouette"
+            viewBox="0 0 220 72"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 48 L36 32 C54 24 88 20 120 22 L152 34 L196 38 C202 39 206 44 206 50 L18 50 Z"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <circle cx="60" cy="52" r="12" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="164" cy="52" r="12" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="60" cy="52" r="4" fill="currentColor" />
+            <circle cx="164" cy="52" r="4" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="card__body">
+          <div class="card__tags">
+            <span class="badge">Gran Turismo</span>
+            <span class="badge badge--leather">1961</span>
+          </div>
+          <h3 class="card__title">Jaguar E-Type Series 1 3.8</h3>
+          <p class="card__text">
+            Icono del diseño británico y referencia de elegancia aerodinámica en las pruebas de
+            regularidad europeas.
+          </p>
+          <p class="card__specs text-mono">6 cil. en línea · 3.781 cc · 265 CV</p>
+          <button
+            type="button"
+            class="btn btn--outline"
+            (click)="registrarAccion('Tarjeta ejemplo: Ficha Jaguar E-Type')"
+          >
+            Ver ficha técnica
+          </button>
+        </div>
+      </article>
+
+      <!-- Badges + Formulario + Alertas -->
+      <div class="components-stack">
+        <section class="panel demo-panel" aria-labelledby="titulo-badges">
+          <h3 id="titulo-badges" class="demo-panel__title">Badges de categoría y estado</h3>
+          <div class="demo-panel__badges">
+            @for (item of badgesCategoria; track item.etiqueta) {
+              <span class="badge" [class]="item.modificador ? 'badge ' + item.modificador : 'badge'">
+                {{ item.etiqueta }}
+              </span>
+            }
+          </div>
+        </section>
+
+        <section class="panel demo-panel" aria-labelledby="titulo-inputs">
+          <h3 id="titulo-inputs" class="demo-panel__title">Inputs: estado normal y error</h3>
+          <div class="demo-panel__fields">
+            <div class="form-field">
+              <label class="form-field__label" for="demo-modelo">
+                Modelo del vehículo (estado normal)
+              </label>
+              <input
+                id="demo-modelo"
+                type="text"
+                class="form-field__input"
+                [value]="valorNormal()"
+                (input)="actualizarNormal($event)"
+                placeholder="Ej. Porsche 911 Carrera RS 2.7"
+              />
+              <span class="form-field__hint">
+                Valor actual: <code>{{ valorNormal() || 'vacío' }}</code>
+              </span>
+            </div>
+
+            <div class="form-field" [class.form-field--error]="forzarError()">
+              <label class="form-field__label" for="demo-matricula">
+                Matrícula histórica (estado de error interactivo)
+              </label>
+              <input
+                id="demo-matricula"
+                type="text"
+                class="form-field__input"
+                [value]="valorError()"
+                [attr.aria-invalid]="forzarError()"
+                aria-describedby="demo-matricula-msg"
+                (input)="actualizarError($event)"
+                placeholder="H-0000-BBB"
+              />
+              @if (forzarError()) {
+                <span id="demo-matricula-msg" class="form-field__error" role="alert">
+                  Formato inválido. Usa el patrón histórico H-0000-BBB (ej. H-1961-BBC).
+                </span>
+              } @else {
+                <span id="demo-matricula-msg" class="form-field__hint">
+                  Matrícula válida.
+                  <button
+                    type="button"
+                    class="demo-panel__reset"
+                    (click)="restaurarError()"
+                  >
+                    Restaurar estado de error
+                  </button>
+                </span>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="panel demo-panel" aria-labelledby="titulo-alerta">
+          <div class="demo-panel__alert-head">
+            <h3 id="titulo-alerta" class="demo-panel__title">Bloque de alerta / aviso</h3>
+            <div class="demo-panel__switch" role="group" aria-label="Tipo de aviso">
+              <button
+                type="button"
+                class="demo-panel__tab"
+                [class.demo-panel__tab--active]="tipoAlerta() === 'info'"
+                (click)="cambiarAlerta('info')"
+              >
+                Aviso
+              </button>
+              <button
+                type="button"
+                class="demo-panel__tab"
+                [class.demo-panel__tab--active]="tipoAlerta() === 'success'"
+                (click)="cambiarAlerta('success')"
+              >
+                Éxito
+              </button>
+              <button
+                type="button"
+                class="demo-panel__tab"
+                [class.demo-panel__tab--active]="tipoAlerta() === 'error'"
+                (click)="cambiarAlerta('error')"
+              >
+                Error
+              </button>
+            </div>
+          </div>
+
+          @if (tipoAlerta() === 'info') {
+            <div class="alert alert--info" role="status">
+              <p class="alert__title">Verificaciones administrativas y técnicas</p>
+              <p class="alert__text">
+                El acceso al Parque Cerrado abrirá a las 08:00 h. Es obligatorio presentar permiso
+                de circulación, ITV en vigor y seguro del vehículo clásico.
+              </p>
+            </div>
+          } @else if (tipoAlerta() === 'success') {
+            <div class="alert alert--success" role="status">
+              <p class="alert__title">Preinscripción verificada correctamente</p>
+              <p class="alert__text">
+                Tu solicitud ha quedado registrada con el dorsal provisional #08 en categoría Gran
+                Turismo.
+              </p>
+            </div>
+          } @else {
+            <div class="alert alert--error" role="alert">
+              <p class="alert__title">Documentación pendiente de revisión</p>
+              <p class="alert__text">
+                Revisa el año de matriculación: la normativa FEVA exige vehículos anteriores a 1985.
+              </p>
+            </div>
+          }
+        </section>
+      </div>
+    </div>
+  </section>
+</article>

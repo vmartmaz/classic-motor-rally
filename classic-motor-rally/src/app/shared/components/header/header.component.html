@@ -1,0 +1,68 @@
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a
+      class="site-header__brand"
+      routerLink="/"
+      (click)="cerrarMenu()"
+      aria-label="Inicio — I Rally y Concentración Histórica Classic Motor"
+    >
+      <svg
+        class="site-header__emblem"
+        width="42"
+        height="42"
+        viewBox="0 0 48 48"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.2" />
+        <circle cx="24" cy="24" r="15.5" class="site-header__emblem-accent" stroke-width="1.4" />
+        <circle cx="24" cy="24" r="4.5" class="site-header__emblem-hub" />
+        <line x1="24" y1="8.5" x2="24" y2="19.5" stroke="currentColor" stroke-width="2" />
+        <line x1="10.5" y1="31.5" x2="20" y2="26.2" stroke="currentColor" stroke-width="2" />
+        <line x1="37.5" y1="31.5" x2="28" y2="26.2" stroke="currentColor" stroke-width="2" />
+      </svg>
+
+      <span class="site-header__brand-text">
+        <span class="site-header__title">Classic Motor</span>
+        <span class="site-header__subtitle">I Rally Histórico · 2026</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="site-header__toggle"
+      [class.site-header__toggle--open]="menuAbierto()"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-controls="main-navigation"
+      [attr.aria-label]="menuAbierto() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+      (click)="toggleMenu()"
+    >
+      <span class="site-header__bar" aria-hidden="true"></span>
+      <span class="site-header__bar" aria-hidden="true"></span>
+      <span class="site-header__bar" aria-hidden="true"></span>
+    </button>
+
+    <nav
+      id="main-navigation"
+      class="site-header__nav"
+      [class.site-header__nav--open]="menuAbierto()"
+      aria-label="Navegación principal"
+    >
+      <ul class="site-header__list">
+        @for (item of navItems; track item.ruta) {
+          <li class="site-header__item">
+            <a
+              class="site-header__link"
+              [routerLink]="item.ruta"
+              routerLinkActive="site-header__link--active"
+              [routerLinkActiveOptions]="{ exact: item.exacto }"
+              (click)="cerrarMenu()"
+            >
+              {{ item.etiqueta }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
