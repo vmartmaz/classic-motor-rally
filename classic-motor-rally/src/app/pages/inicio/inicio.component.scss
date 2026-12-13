@@ -1,1 +1,288 @@
-// Estilos específicos de la página Inicio (próxima fase)
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// 1. Hero principal
+.hero {
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border-subtle;
+  padding-block: $space-2xl;
+
+  @include tablet {
+    padding-block: $space-3xl;
+  }
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-md;
+  max-width: 52rem;
+}
+
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.hero__meta {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-leather-dark;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0;
+}
+
+.hero__subtitle {
+  margin: 0;
+  color: $color-ink-muted;
+  font-size: $text-lg;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  padding-top: $space-xs;
+}
+
+.hero__specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-sm;
+  padding: $space-lg;
+  background-color: $color-racing-green-dark;
+  border-left: 4px solid $color-leather;
+  border-radius: $radius-md;
+  color: $color-parchment;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-md;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hero__spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-xs 0;
+  border-bottom: 1px solid rgba($color-chrome, 0.18);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  @include tablet {
+    padding: 0 $space-md 0 0;
+    border-bottom: 0;
+    border-right: 1px solid rgba($color-chrome, 0.22);
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+}
+
+.hero__spec-value {
+  font-size: $text-lg;
+  font-weight: 600;
+  color: $color-surface;
+  letter-spacing: 0.05em;
+}
+
+.hero__spec-label {
+  font-size: $text-xs;
+  color: $color-chrome;
+}
+
+// Cabecera compartida de secciones
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-md;
+  margin-bottom: $space-xl;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.section-head__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-xs;
+  max-width: 44rem;
+}
+
+.section-head__title,
+.section-head__lead {
+  margin: 0;
+}
+
+.section-head__lead {
+  color: $color-ink-muted;
+}
+
+// 2. Vehículos destacados
+.featured {
+  padding-block: $space-2xl;
+
+  @include tablet {
+    padding-block: $space-3xl;
+  }
+}
+
+.featured__retry {
+  padding-top: $space-xs;
+}
+
+.featured__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featured-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-card__figure {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.featured-card__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.featured-card__body {
+  flex: 1 1 auto;
+}
+
+.featured-card__cta {
+  margin-top: auto;
+}
+
+// 3. Localización
+.location {
+  padding-bottom: $space-3xl;
+}
+
+.location__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+
+  @include tablet {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: stretch;
+  }
+}
+
+.location__details {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.location__venue {
+  margin: 0;
+}
+
+.location__list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  margin: 0;
+}
+
+.location__item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding-bottom: $space-sm;
+  border-bottom: 1px solid $color-border-subtle;
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.location__term {
+  font-size: $text-xs;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $color-leather-dark;
+}
+
+.location__value {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-ink;
+}
+
+.location__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-top: auto;
+  padding-top: $space-sm;
+}
+
+.location__map-box {
+  padding: 0;
+  overflow: hidden;
+  min-height: 20rem;
+
+  @include tablet {
+    min-height: 26rem;
+  }
+}
+
+.location__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  border: 0;
+
+  @include tablet {
+    min-height: 26rem;
+  }
+}

@@ -1,6 +1,176 @@
-<section class="page-placeholder container">
-  <h1>I Rally &amp; Concentración Histórica Classic Motor</h1>
-  <p class="page-placeholder__lead">
-    Sección de Inicio en preparación para la siguiente fase del proyecto.
-  </p>
+<!-- 1. Hero / Banner principal -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">
+        <span class="badge badge--burgundy">Edición Inaugural · 2026</span>
+        <span class="hero__meta text-mono">19 de diciembre de 2026 · Sierra de Guadarrama, Madrid</span>
+      </div>
+
+      <h1 id="hero-title" class="hero__title">
+        I Rally &amp; Concentración Histórica Classic Motor
+      </h1>
+
+      <p class="hero__subtitle">
+        Una jornada de regularidad clásica y conservación automovilística por los puertos históricos
+        de la Sierra de Guadarrama, organizada por la Asociación Classic Motor Club bajo normativa
+        FEVA.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" routerLink="/inscripcion">Inscribir vehículo</a>
+        <a class="btn btn--outline" routerLink="/catalogo">Explorar catálogo</a>
+      </div>
+    </div>
+
+    <ul class="hero__specs" aria-label="Datos técnicos clave del evento">
+      @for (dato of datosClave; track dato.valor) {
+        <li class="hero__spec-item">
+          <span class="hero__spec-value text-mono">{{ dato.valor }}</span>
+          <span class="hero__spec-label">{{ dato.etiqueta }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Vehículos Destacados -->
+<section class="featured container" aria-labelledby="featured-title">
+  <header class="section-head">
+    <div class="section-head__text">
+      <span class="badge badge--leather">Selección del Comité Técnico</span>
+      <h2 id="featured-title" class="section-head__title">Vehículos Destacados</h2>
+      <p class="section-head__lead">
+        Tres iconos confirmados en el Parque Cerrado que representan distintas décadas de la
+        ingeniería europea de competición y gran turismo.
+      </p>
+    </div>
+    <a class="btn btn--outline" routerLink="/catalogo">Ver catálogo completo</a>
+  </header>
+
+  @if (cargando()) {
+    <div class="alert alert--info" role="status" aria-live="polite">
+      <p class="alert__title">Cargando parque de vehículos...</p>
+      <p class="alert__text">Recuperando las fichas históricas registradas para la edición 2026.</p>
+    </div>
+  } @else if (error(); as mensajeError) {
+    <div class="alert alert--error" role="alert">
+      <p class="alert__title">Error al cargar los vehículos destacados</p>
+      <p class="alert__text">{{ mensajeError }}</p>
+      <div class="featured__retry">
+        <button type="button" class="btn btn--secondary" (click)="reintentarCarga()">
+          Reintentar
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="featured__grid">
+      @for (vehiculo of vehiculosDestacados(); track vehiculo.id) {
+        <article class="card featured-card">
+          <div class="featured-card__figure">
+            <img
+              class="featured-card__img"
+              [src]="vehiculo.imagen"
+              [alt]="vehiculo.alt"
+              width="800"
+              height="450"
+              loading="lazy"
+            />
+            <span class="card__dorsal text-mono" aria-label="Dorsal número {{ vehiculo.dorsal }}">
+              {{ vehiculo.dorsal }}
+            </span>
+          </div>
+
+          <div class="card__body featured-card__body">
+            <div class="card__tags">
+              <span class="badge">{{ vehiculo.categoria }}</span>
+              <span class="badge badge--leather">{{ vehiculo.anio }}</span>
+            </div>
+
+            <h3 class="card__title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
+            <p class="card__text">{{ vehiculo.resumen }}</p>
+
+            <p class="card__specs text-mono">
+              Dorsal #{{ vehiculo.dorsal }} · {{ vehiculo.potencia }} · {{ vehiculo.anio }}
+            </p>
+
+            <a class="btn btn--outline featured-card__cta" routerLink="/catalogo">
+              Ver en el catálogo
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
+
+<!-- 3. Localización y Punto de Encuentro -->
+<section class="location container" aria-labelledby="location-title">
+  <header class="section-head">
+    <div class="section-head__text">
+      <span class="badge">Parque Cerrado y Salida Oficial</span>
+      <h2 id="location-title" class="section-head__title">Localización y Punto de Encuentro</h2>
+      <p class="section-head__lead">
+        El encuentro inaugural, las verificaciones administrativas y el arco de salida tendrán lugar
+        en el enclave histórico de San Lorenzo de El Escorial.
+      </p>
+    </div>
+  </header>
+
+  <div class="location__grid">
+    <div class="panel location__details">
+      <h3 class="location__venue">Recinto Ferial · Plaza de la Constitución</h3>
+
+      <dl class="location__list">
+        <div class="location__item">
+          <dt class="location__term">Dirección</dt>
+          <dd class="location__value">
+            Plaza de la Constitución, s/n · 28200 San Lorenzo de El Escorial, Madrid
+          </dd>
+        </div>
+
+        <div class="location__item">
+          <dt class="location__term">Coordenadas GPS</dt>
+          <dd class="location__value text-mono">40°35'33.0"N · 4°08'51.0"W (40.5925, -4.1475)</dd>
+        </div>
+
+        <div class="location__item">
+          <dt class="location__term">Apertura del Parque Cerrado</dt>
+          <dd class="location__value">
+            08:00 h (Verificaciones técnicas y administrativas desde las 08:30 h)
+          </dd>
+        </div>
+
+        <div class="location__item">
+          <dt class="location__term">Acceso y estacionamiento</dt>
+          <dd class="location__value">
+            Acceso directo desde A-6 (Salida 47) por carretera M-600. Zona reservada para descarga
+            de plataformas y aparcamiento vigilado para participantes inscritos.
+          </dd>
+        </div>
+      </dl>
+
+      <div class="location__actions">
+        <a
+          class="btn btn--primary"
+          href="https://www.openstreetmap.org/?mlat=40.5925&mlon=-4.1475#map=16/40.5925/-4.1475"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir ubicación en OpenStreetMap
+        </a>
+        <a class="btn btn--outline" routerLink="/itinerario">Consultar itinerario</a>
+      </div>
+    </div>
+
+    <div class="panel location__map-box">
+      <iframe
+        class="location__iframe"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-4.1600%2C40.5850%2C-4.1350%2C40.6000&layer=mapnik&marker=40.5925%2C-4.1475"
+        title="Mapa interactivo de OpenStreetMap con la ubicación del Parque Cerrado en la Plaza de la Constitución, San Lorenzo de El Escorial"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
 </section>

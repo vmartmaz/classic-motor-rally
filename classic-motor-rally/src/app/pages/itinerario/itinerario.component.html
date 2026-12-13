@@ -1,6 +1,188 @@
-<section class="page-placeholder container">
-  <h1>Itinerario Oficial y Tramos</h1>
-  <p class="page-placeholder__lead">
-    Sección de Itinerario en preparación para la siguiente fase del proyecto.
-  </p>
-</section>
+<article class="itinerary container">
+  <header class="page-hero">
+    <span class="badge badge--leather">Programa Oficial · 19 de diciembre de 2026</span>
+    <h1>Itinerario y Programa Oficial</h1>
+    <p class="page-hero__lead">
+      Consulta el cronograma completo de la jornada y explora los cinco puntos de control del
+      recorrido de 185 km por la Sierra de Guadarrama.
+    </p>
+  </header>
+
+  <!-- 1. Cronograma oficial -->
+  <section class="page-section" aria-labelledby="timeline-title">
+    <div class="page-section__head">
+      <h2 id="timeline-title">1. Cronograma oficial de la jornada</h2>
+      <p class="page-section__hint">
+        Horarios sujetos a la normativa FEVA de regularidad histórica. Se recomienda llegar al
+        Parque Cerrado con 30 minutos de antelación.
+      </p>
+    </div>
+
+    <ol class="timeline">
+      @for (hito of hitos; track hito.hora) {
+        <li class="timeline__item">
+          <time class="timeline__time text-mono" [attr.datetime]="hito.hora">{{ hito.hora }} h</time>
+          <div class="panel timeline__card">
+            <div class="timeline__head">
+              <h3 class="timeline__title">{{ hito.titulo }}</h3>
+              <span class="badge">{{ hito.fase }}</span>
+            </div>
+            <p class="timeline__location text-mono">{{ hito.ubicacion }}</p>
+            <p class="timeline__note">{{ hito.notaTecnica }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- 2. Mapa interactivo de etapas -->
+  <section class="page-section" aria-labelledby="route-map-title">
+    <div class="page-section__head">
+      <h2 id="route-map-title">2. Mapa interactivo de etapas de la ruta</h2>
+      <p class="page-section__hint">
+        Selecciona cualquiera de los 5 puntos de control en la carta topográfica (con ratón o
+        teclado mediante <kbd>Tab</kbd> y <kbd>Enter</kbd>) para consultar sus datos técnicos.
+      </p>
+    </div>
+
+    <div class="route-explorer">
+      <div class="panel route-map">
+        <div class="route-map__header">
+          <span class="route-map__legend text-mono">ROADBOOK · SIERRA DE GUADARRAMA · 185 KM</span>
+          <span class="route-map__count text-mono">5 Controles</span>
+        </div>
+
+        <div class="route-map__stage">
+          <svg
+            class="route-map__svg"
+            viewBox="0 0 800 460"
+            fill="none"
+            aria-hidden="true"
+          >
+            <!-- Curvas de nivel topográficas -->
+            <path
+              class="route-map__contour"
+              d="M28 118 C145 78 260 155 390 105 C515 58 640 120 772 82"
+            />
+            <path
+              class="route-map__contour"
+              d="M24 235 C150 182 285 270 432 204 C568 144 662 248 776 212"
+            />
+            <path
+              class="route-map__contour"
+              d="M28 362 C175 318 310 398 465 344 C590 302 688 378 774 342"
+            />
+            <!-- Retícula cartográfica -->
+            <line class="route-map__grid" x1="200" y1="20" x2="200" y2="440" />
+            <line class="route-map__grid" x1="400" y1="20" x2="400" y2="440" />
+            <line class="route-map__grid" x1="600" y1="20" x2="600" y2="440" />
+            <line class="route-map__grid" x1="20" y1="154" x2="780" y2="154" />
+            <line class="route-map__grid" x1="20" y1="308" x2="780" y2="308" />
+
+            <!-- Sombra y trazado principal de los 5 puntos de control -->
+            <path
+              class="route-map__track-base"
+              d="M128 331 C166 264 198 228 248 202 C318 164 374 114 448 101 C530 88 584 140 624 193 C660 242 612 316 544 350 C432 394 252 382 128 331"
+            />
+            <path
+              class="route-map__track-line"
+              d="M128 331 C166 264 198 228 248 202 C318 164 374 114 448 101 C530 88 584 140 624 193 C660 242 612 316 544 350"
+            />
+            <path
+              class="route-map__track-return"
+              d="M544 350 C432 394 252 382 128 331"
+            />
+
+            <!-- Rosa de los vientos minimalista -->
+            <g class="route-map__compass" transform="translate(724, 68)">
+              <circle cx="0" cy="0" r="24" />
+              <line x1="0" y1="-20" x2="0" y2="20" />
+              <line x1="-20" y1="0" x2="20" y2="0" />
+              <polygon points="0,-18 4,-4 -4,-4" />
+            </g>
+          </svg>
+
+          <!-- 5 marcadores accesibles como botones nativos -->
+          @for (etapa of etapas; track etapa.id) {
+            <button
+              type="button"
+              class="route-map__point"
+              [class.route-map__point--active]="etapaActiva().id === etapa.id"
+              [style.left.%]="etapa.posX"
+              [style.top.%]="etapa.posY"
+              [attr.aria-pressed]="etapaActiva().id === etapa.id"
+              [attr.aria-label]="etapa.codigo + ': ' + etapa.nombre + ', ' + etapa.kilometro"
+              (click)="seleccionarEtapa(etapa)"
+            >
+              <span class="route-map__pin text-mono">{{ etapa.id }}</span>
+              <span class="route-map__tag text-mono">{{ etapa.codigo }}</span>
+            </button>
+          }
+        </div>
+
+        <div class="route-map__pills" role="group" aria-label="Selector rápido de etapas">
+          @for (etapa of etapas; track etapa.id) {
+            <button
+              type="button"
+              class="route-map__pill text-mono"
+              [class.route-map__pill--active]="etapaActiva().id === etapa.id"
+              [attr.aria-pressed]="etapaActiva().id === etapa.id"
+              (click)="seleccionarEtapa(etapa)"
+            >
+              {{ etapa.codigo }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Panel lateral de detalles técnicos de la etapa -->
+      <aside class="panel stage-panel" aria-live="polite" aria-labelledby="stage-panel-title">
+        @if (etapaActiva(); as actual) {
+          <div class="stage-panel__top">
+            <span class="badge badge--burgundy">{{ actual.codigo }}</span>
+            <span class="stage-panel__sector text-mono">{{ actual.sector }}</span>
+          </div>
+
+          <h3 id="stage-panel-title" class="stage-panel__title">{{ actual.nombre }}</h3>
+          <p class="stage-panel__description">{{ actual.descripcion }}</p>
+
+          <dl class="stage-panel__metrics">
+            <div class="stage-panel__metric">
+              <dt class="stage-panel__term">Kilómetro</dt>
+              <dd class="stage-panel__value text-mono">{{ actual.kilometro }}</dd>
+            </div>
+            <div class="stage-panel__metric">
+              <dt class="stage-panel__term">Altitud</dt>
+              <dd class="stage-panel__value text-mono">{{ actual.altitud }}</dd>
+            </div>
+            <div class="stage-panel__metric">
+              <dt class="stage-panel__term">Distancia tramo</dt>
+              <dd class="stage-panel__value text-mono">{{ actual.distanciaTramo }}</dd>
+            </div>
+            <div class="stage-panel__metric">
+              <dt class="stage-panel__term">Media objetivo</dt>
+              <dd class="stage-panel__value text-mono">{{ actual.velocidadMedia }}</dd>
+            </div>
+          </dl>
+
+          <div class="stage-panel__controls">
+            <button
+              type="button"
+              class="btn btn--outline"
+              (click)="navegarEtapa(-1)"
+            >
+              Anterior
+            </button>
+            <button
+              type="button"
+              class="btn btn--primary"
+              (click)="navegarEtapa(1)"
+            >
+              Siguiente etapa
+            </button>
+          </div>
+        }
+      </aside>
+    </div>
+  </section>
+</article>

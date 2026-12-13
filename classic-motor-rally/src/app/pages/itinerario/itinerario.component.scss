@@ -1,1 +1,284 @@
-// Estilos específicos de la página Itinerario (próxima fase)
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.itinerary {
+  padding-block: $space-xl $space-3xl;
+}
+
+.timeline__note,
+.stage-panel__description {
+  font-size: $text-sm;
+  color: $color-ink-muted;
+}
+
+// 1. Cronograma oficial
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding-left: $space-lg;
+  border-left: 2px solid $color-leather;
+
+  @include tablet {
+    padding-left: $space-xl;
+  }
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-xs;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -1.94rem;
+    top: 0.4rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: $radius-pill;
+    background-color: $color-racing-green;
+    border: 2px solid $color-parchment;
+  }
+
+  @include tablet {
+    grid-template-columns: 6.5rem 1fr;
+    align-items: start;
+    gap: $space-lg;
+
+    &::before {
+      left: -2.44rem;
+      top: 0.5rem;
+    }
+  }
+}
+
+.timeline__time {
+  padding-top: $space-2xs;
+  font-weight: 600;
+  color: $color-burgundy;
+}
+
+.timeline__card,
+.route-map,
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.timeline__card {
+  gap: $space-xs;
+}
+
+.timeline__head,
+.route-map__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+}
+
+.timeline__title,
+.timeline__location,
+.timeline__note,
+.stage-panel__title,
+.stage-panel__description {
+  margin: 0;
+}
+
+.timeline__location,
+.stage-panel__sector {
+  font-size: $text-xs;
+  color: $color-leather-dark;
+}
+
+// 2. Mapa interactivo de etapas
+.route-explorer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+
+  @include tablet {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+  }
+
+  @include desktop {
+    grid-template-columns: 1.55fr 1fr;
+  }
+}
+
+.route-map {
+  background-color: $color-racing-green-dark;
+  border-color: $color-leather;
+  color: $color-parchment;
+}
+
+.route-map__legend {
+  font-size: $text-xs;
+  color: $color-chrome;
+  letter-spacing: 0.06em;
+}
+
+.route-map__count {
+  padding: $space-2xs $space-sm;
+  border-radius: $radius-pill;
+  background-color: $color-burgundy;
+  color: $color-surface;
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.route-map__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 800 / 460;
+  border-radius: $radius-sm;
+  border: 1px solid rgba($color-chrome, 0.25);
+  background-color: $color-racing-green;
+  overflow: hidden;
+}
+
+.route-map__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.route-map__contour {
+  stroke: $color-chrome;
+  stroke-opacity: 0.16;
+  stroke-width: 1.4;
+}
+
+.route-map__grid {
+  stroke: $color-chrome;
+  stroke-opacity: 0.1;
+}
+
+.route-map__track-base {
+  stroke: $color-racing-green-dark;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.route-map__track-line {
+  stroke: $color-focus;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.route-map__track-return {
+  stroke: $color-chrome;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+
+.route-map__compass {
+  stroke: $color-chrome;
+  stroke-opacity: 0.45;
+  fill: $color-focus;
+}
+
+.route-map__point {
+  position: absolute;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.route-map__pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: $radius-pill;
+  background-color: $color-parchment;
+  border: 2.5px solid $color-leather;
+  color: $color-racing-green-dark;
+  font-size: $text-xs;
+  font-weight: 700;
+  transition: transform $transition-fast, background-color $transition-fast;
+}
+
+.route-map__tag {
+  display: none;
+  padding: 1px $space-2xs;
+  border-radius: $radius-sm;
+  background-color: rgba($color-racing-green-dark, 0.9);
+  color: $color-surface;
+  font-size: 0.65rem;
+
+  @include tablet {
+    display: inline-block;
+  }
+}
+
+.route-map__point--active .route-map__pin {
+  background-color: $color-burgundy;
+  border-color: $color-surface;
+  color: $color-surface;
+  transform: scale(1.18);
+}
+
+.route-map__pills,
+.stage-panel__top,
+.stage-panel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.route-map__pill {
+  padding: $space-2xs $space-sm;
+  border: 1px solid rgba($color-chrome, 0.45);
+  border-radius: $radius-sm;
+  background-color: transparent;
+  color: $color-parchment;
+  font-size: $text-xs;
+  cursor: pointer;
+}
+
+.route-map__pill--active {
+  background-color: $color-burgundy;
+  border-color: $color-burgundy;
+  color: $color-surface;
+  font-weight: 600;
+}
+
+.stage-panel__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-sm;
+  margin: 0;
+}
+
+.stage-panel__metric {
+  padding: $space-sm;
+  border-radius: $radius-sm;
+  background-color: $color-parchment;
+  border: 1px solid $color-border-subtle;
+}
+
+.stage-panel__term {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
+
+.stage-panel__value {
+  margin: $space-2xs 0 0;
+  font-weight: 600;
+  color: $color-racing-green-dark;
+}
