@@ -47,7 +47,7 @@ El proyecto incluye reglas de reescritura hacia `/index.html` para evitar errore
 
 ## Enlaces del proyecto
 
-- **Repositorio público:** `[PENDIENTE: URL_REPOSITORIO_GITHUB]`
+- **Repositorio público:** https://github.com/vmartmaz/classic-motor-rally
 - **Aplicación desplegada en producción:** `[PENDIENTE: URL_PRODUCCION]`
 
 ## Declaración del uso de herramientas de apoyo e Inteligencia Artificial
