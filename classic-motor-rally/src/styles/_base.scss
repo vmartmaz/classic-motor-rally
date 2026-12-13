@@ -1,0 +1,406 @@
+// ==========================================================================
+// Estilos base, reset limpio, accesibilidad y componentes BEM reutilizables
+// ==========================================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Reset limpio
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: $color-parchment;
+  color: $color-ink;
+  font-family: $font-body;
+  font-size: $text-base;
+  line-height: $leading-normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p {
+  margin: 0 0 $space-md;
+}
+
+a {
+  color: $color-racing-green;
+  text-underline-offset: 3px;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-burgundy;
+  }
+}
+
+// Tipografía semántica base (Mobile-First)
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 $space-sm;
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: $leading-tight;
+  color: $color-racing-green-dark;
+}
+
+h1 {
+  font-size: $text-3xl;
+
+  @include tablet {
+    font-size: 2.375rem;
+  }
+
+  @include desktop {
+    font-size: $text-4xl;
+  }
+}
+
+h2 {
+  font-size: $text-2xl;
+
+  @include tablet {
+    font-size: 1.875rem;
+  }
+
+  @include desktop {
+    font-size: $text-3xl;
+  }
+}
+
+h3 {
+  font-size: $text-xl;
+  font-weight: 600;
+
+  @include tablet {
+    font-size: $text-2xl;
+  }
+}
+
+h4 {
+  font-size: $text-lg;
+  font-weight: 600;
+  line-height: $leading-snug;
+}
+
+code,
+pre,
+.text-mono {
+  font-family: $font-mono;
+}
+
+// Foco visible accesible global
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  @include focus-ring;
+}
+
+// Utilidades de accesibilidad y layout
+.container {
+  @include container;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: $space-md;
+  top: -100px;
+  z-index: $z-header + 10;
+  padding: $space-sm $space-md;
+  background-color: $color-racing-green-dark;
+  color: $color-surface;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: $space-md;
+  }
+}
+
+// ==========================================================================
+// Botones reutilizables (BEM)
+// ==========================================================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  min-height: 2.75rem;
+  padding: $space-sm $space-lg;
+  border: 2px solid transparent;
+  border-radius: $radius-sm;
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast,
+    transform $transition-fast;
+
+  &:active:not(:disabled):not(.btn--disabled) {
+    transform: translateY(1px);
+  }
+}
+
+.btn--primary {
+  background-color: $color-racing-green;
+  border-color: $color-racing-green;
+  color: $color-surface;
+
+  &:hover:not(:disabled):not(.btn--disabled) {
+    background-color: $color-racing-green-dark;
+    border-color: $color-racing-green-dark;
+    color: $color-surface;
+  }
+}
+
+.btn--secondary {
+  background-color: $color-burgundy;
+  border-color: $color-burgundy;
+  color: $color-surface;
+
+  &:hover:not(:disabled):not(.btn--disabled) {
+    background-color: $color-burgundy-dark;
+    border-color: $color-burgundy-dark;
+    color: $color-surface;
+  }
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: $color-racing-green;
+  color: $color-racing-green;
+
+  &:hover:not(:disabled):not(.btn--disabled) {
+    background-color: $color-racing-green;
+    color: $color-surface;
+  }
+}
+
+.btn--disabled,
+.btn:disabled {
+  background-color: $color-chrome;
+  border-color: $color-chrome;
+  color: $color-ink-muted;
+  cursor: not-allowed;
+  opacity: 0.78;
+  box-shadow: none;
+}
+
+// ==========================================================================
+// Badges reutilizables (BEM)
+// ==========================================================================
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2xs;
+  padding: $space-2xs $space-sm;
+  border-radius: $radius-pill;
+  border: 1px solid $color-border-subtle;
+  background-color: $color-racing-green-tint;
+  color: $color-racing-green;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge--burgundy {
+  background-color: $color-burgundy-tint;
+  border-color: rgba($color-burgundy, 0.25);
+  color: $color-burgundy;
+}
+
+.badge--leather {
+  background-color: $color-leather-tint;
+  border-color: rgba($color-leather, 0.3);
+  color: $color-leather-dark;
+}
+
+.badge--chrome {
+  background-color: rgba($color-chrome, 0.35);
+  border-color: $color-chrome;
+  color: $color-ink;
+}
+
+.badge--success {
+  background-color: $color-success-tint;
+  border-color: rgba($color-success, 0.3);
+  color: $color-success;
+}
+
+.badge--error {
+  background-color: $color-error-tint;
+  border-color: rgba($color-error, 0.3);
+  color: $color-error;
+}
+
+// ==========================================================================
+// Campos de formulario reutilizables (BEM)
+// ==========================================================================
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.form-field__label {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-racing-green-dark;
+}
+
+.form-field__input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: $space-sm $space-md;
+  background-color: $color-surface;
+  border: 1.5px solid $color-chrome;
+  border-radius: $radius-sm;
+  color: $color-ink;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $color-ink-muted;
+  }
+
+  &:hover {
+    border-color: $color-leather;
+  }
+
+  &:focus-visible {
+    border-color: $color-racing-green;
+  }
+}
+
+.form-field__hint {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
+
+.form-field__error {
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-error;
+}
+
+.form-field--error .form-field__input {
+  border-color: $color-error;
+  background-color: $color-error-tint;
+}
+
+// ==========================================================================
+// Alertas reutilizables (BEM)
+// ==========================================================================
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-md $space-lg;
+  border-radius: $radius-md;
+  border-left: 4px solid $color-racing-green;
+  background-color: $color-surface;
+  box-shadow: $shadow-sm;
+}
+
+.alert__title {
+  margin: 0;
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $color-racing-green-dark;
+}
+
+.alert__text {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-ink-muted;
+}
+
+.alert--info {
+  border-left-color: $color-leather;
+  background-color: $color-leather-tint;
+}
+
+.alert--success {
+  border-left-color: $color-success;
+  background-color: $color-success-tint;
+}
+
+.alert--error {
+  border-left-color: $color-error;
+  background-color: $color-error-tint;
+}
+
+// ==========================================================================
+// Páginas base / cabeceras de sección (BEM)
+// ==========================================================================
+.page-placeholder {
+  padding-block: $space-2xl;
+
+  @include tablet {
+    padding-block: $space-3xl;
+  }
+}
+
+.page-placeholder__lead {
+  max-width: 42rem;
+  color: $color-ink-muted;
+  font-size: $text-lg;
+}

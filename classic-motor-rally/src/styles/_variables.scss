@@ -1,0 +1,79 @@
+// ==========================================================================
+// Design Tokens — I Rally & Concentración Histórica Classic Motor
+// Todos los tokens de color, tipografía, espaciado y breakpoints centralizados
+// ==========================================================================
+
+// Paleta cromática principal
+$color-racing-green: #12372a;
+$color-racing-green-dark: #0a2219;
+$color-burgundy: #6e1d27;
+$color-leather: #8c5a3c;
+$color-chrome: #c7cdd1;
+$color-parchment: #f7f4ee;
+$color-surface: #ffffff;
+$color-ink: #1a1d1c;
+$color-ink-muted: #525956;
+$color-success: #1f6b48;
+$color-error: #a61c2b;
+$color-focus: #b88462;
+
+// Variantes derivadas de soporte (hover, fondos de estado y bordes sutiles)
+$color-burgundy-dark: #54141c;
+$color-leather-dark: #70462e;
+$color-border-subtle: rgba($color-racing-green, 0.14);
+$color-racing-green-tint: rgba($color-racing-green, 0.08);
+$color-burgundy-tint: rgba($color-burgundy, 0.08);
+$color-leather-tint: rgba($color-leather, 0.12);
+$color-success-tint: rgba($color-success, 0.1);
+$color-error-tint: rgba($color-error, 0.09);
+
+// Tipografía
+$font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+// Escala tipográfica
+$text-xs: 0.75rem;
+$text-sm: 0.875rem;
+$text-base: 1rem;
+$text-lg: 1.125rem;
+$text-xl: 1.25rem;
+$text-2xl: 1.5rem;
+$text-3xl: 2rem;
+$text-4xl: 2.75rem;
+
+$leading-tight: 1.2;
+$leading-snug: 1.35;
+$leading-normal: 1.6;
+
+// Escala de espaciados
+$space-2xs: 0.25rem;
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+$space-3xl: 4.5rem;
+
+// Breakpoints Mobile-First
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-desktop: 1440px;
+
+// Layout, radios, elevación y transiciones
+$container-max: 1280px;
+$header-height: 4.5rem;
+
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-pill: 9999px;
+
+$shadow-sm: 0 2px 6px rgba($color-racing-green-dark, 0.07);
+$shadow-md: 0 10px 26px rgba($color-racing-green-dark, 0.12);
+
+$transition-fast: 150ms ease;
+$transition-base: 240ms ease;
+
+$z-header: 100;
