@@ -1,1 +1,221 @@
-// Estilos específicos de la página Catálogo (próxima fase)
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.catalog {
+  padding-block: $space-xl $space-3xl;
+}
+
+.catalog__retry {
+  padding-top: $space-xs;
+}
+
+// Barra de filtros
+.catalog-filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.catalog-filters__controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-md;
+
+  @include tablet {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+}
+
+.catalog-filters__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding-top: $space-sm;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.catalog-filters__counter {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-racing-green-dark;
+}
+
+// Cuadrícula responsive Mobile-First
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.vehicle-card__figure {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid $color-border-subtle;
+}
+
+.vehicle-card__img,
+.vehicle-modal__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.vehicle-card__body {
+  flex: 1 1 auto;
+}
+
+.vehicle-card__cta {
+  margin-top: auto;
+}
+
+// Estado vacío
+.catalog-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-2xl $space-lg;
+  text-align: center;
+}
+
+.catalog-empty__title {
+  margin: 0;
+}
+
+.catalog-empty__text {
+  max-width: 34rem;
+  margin: 0 0 $space-xs;
+  color: $color-ink-muted;
+}
+
+// Modal de ficha técnica accesible
+.vehicle-modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-header + 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md;
+  background-color: rgba($color-racing-green-dark, 0.78);
+}
+
+.vehicle-modal__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  width: 100%;
+  max-width: 48rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: $shadow-md;
+}
+
+.vehicle-modal__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+}
+
+.vehicle-modal__badges,
+.vehicle-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.vehicle-modal__close {
+  padding: $space-xs $space-sm;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+  background-color: $color-parchment;
+  color: $color-ink;
+  font-size: $text-xs;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-burgundy;
+    color: $color-burgundy;
+  }
+}
+
+.vehicle-modal__title {
+  margin: 0;
+}
+
+.vehicle-modal__media {
+  overflow: hidden;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border-subtle;
+}
+
+.vehicle-modal__specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-sm;
+  margin: 0;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.vehicle-modal__spec {
+  padding: $space-sm;
+  border-radius: $radius-sm;
+  background-color: $color-parchment;
+  border: 1px solid $color-border-subtle;
+}
+
+.vehicle-modal__term {
+  font-size: $text-xs;
+  color: $color-ink-muted;
+}
+
+.vehicle-modal__value {
+  margin: $space-2xs 0 0;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-racing-green-dark;
+}
+
+.vehicle-modal__narrative {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.vehicle-modal__subtitle {
+  margin: $space-xs 0 0;
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $color-leather-dark;
+}
+
+.vehicle-modal__text {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-ink;
+}

@@ -1,6 +1,226 @@
-<section class="page-placeholder container">
-  <h1>Catálogo de Vehículos Históricos</h1>
-  <p class="page-placeholder__lead">
-    Sección de Catálogo en preparación para la siguiente fase del proyecto.
-  </p>
-</section>
+<article class="catalog container">
+  <header class="page-hero">
+    <span class="badge badge--leather">Parque Cerrado Oficial · Edición 2026</span>
+    <h1>Catálogo de Vehículos Históricos</h1>
+    <p class="page-hero__lead">
+      Explora los clásicos inscritos en el I Rally &amp; Concentración Histórica Classic Motor.
+      Filtra en tiempo real por marca, modelo, dorsal, categoría o década y consulta su ficha
+      técnica completa.
+    </p>
+  </header>
+
+  <!-- Barra de filtros accesible -->
+  <section class="page-section" aria-labelledby="filtros-titulo">
+    <div class="panel catalog-filters">
+      <h2 id="filtros-titulo" class="sr-only">Filtros del catálogo de vehículos</h2>
+
+      <div class="catalog-filters__controls">
+        <div class="form-field">
+          <label class="form-field__label" for="filtro-busqueda">Buscar vehículo</label>
+          <input
+            id="filtro-busqueda"
+            type="search"
+            class="form-field__input"
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+            placeholder="Marca, modelo o dorsal (ej. Jaguar, 911, 07)..."
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="filtro-categoria">Categoría</label>
+          <select
+            id="filtro-categoria"
+            class="form-field__input"
+            [value]="categoriaSeleccionada()"
+            (change)="actualizarCategoria($event)"
+          >
+            @for (categoria of categorias(); track categoria) {
+              <option [value]="categoria">{{ categoria }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-field__label" for="filtro-decada">Década</label>
+          <select
+            id="filtro-decada"
+            class="form-field__input"
+            [value]="decadaSeleccionada()"
+            (change)="actualizarDecada($event)"
+          >
+            @for (decada of decadas(); track decada) {
+              <option [value]="decada">{{ decada }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-filters__status">
+        <p class="catalog-filters__counter text-mono" role="status" aria-live="polite">
+          Mostrando {{ vehiculosFiltrados().length }} de {{ vehiculos().length }} vehículos
+        </p>
+
+        @if (hayFiltrosActivos()) {
+          <button type="button" class="btn btn--outline" (click)="restablecerFiltros()">
+            Restablecer filtros
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados y cuadrícula de vehículos -->
+  <section class="page-section" aria-labelledby="resultados-titulo">
+    <h2 id="resultados-titulo" class="sr-only">Listado de vehículos históricos</h2>
+
+    @if (cargando()) {
+      <div class="alert alert--info" role="status" aria-live="polite">
+        <p class="alert__title">Cargando catálogo de vehículos...</p>
+        <p class="alert__text">Recuperando las fichas registradas del Parque Cerrado 2026.</p>
+      </div>
+    } @else if (error(); as mensajeError) {
+      <div class="alert alert--error" role="alert">
+        <p class="alert__title">No se pudo cargar el catálogo</p>
+        <p class="alert__text">{{ mensajeError }}</p>
+        <div class="catalog__retry">
+          <button type="button" class="btn btn--secondary" (click)="reintentarCarga()">
+            Reintentar carga
+          </button>
+        </div>
+      </div>
+    } @else if (vehiculosFiltrados().length === 0) {
+      <div class="panel catalog-empty" role="status">
+        <span class="badge badge--burgundy">Sin coincidencias</span>
+        <h3 class="catalog-empty__title">Ningún vehículo coincide con tu búsqueda</h3>
+        <p class="catalog-empty__text">
+          Prueba con otra marca, dorsal o categoría, o limpia los filtros activos para volver a ver
+          todo el parque de clásicos.
+        </p>
+        <button type="button" class="btn btn--outline" (click)="restablecerFiltros()">
+          Restablecer filtros
+        </button>
+      </div>
+    } @else {
+      <div class="catalog-grid">
+        @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
+          <article class="card vehicle-card">
+            <div class="vehicle-card__figure">
+              <img
+                class="vehicle-card__img"
+                [src]="vehiculo.imagen"
+                [alt]="vehiculo.alt"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+              <span class="card__dorsal text-mono" aria-label="Dorsal {{ vehiculo.dorsal }}">
+                {{ vehiculo.dorsal }}
+              </span>
+            </div>
+
+            <div class="card__body vehicle-card__body">
+              <div class="card__tags">
+                <span class="badge">{{ vehiculo.categoria }}</span>
+                <span class="badge badge--leather">{{ vehiculo.anio }}</span>
+              </div>
+
+              <h3 class="card__title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
+              <p class="card__text">{{ vehiculo.resumen }}</p>
+
+              <p class="card__specs text-mono">
+                Dorsal #{{ vehiculo.dorsal }} · {{ vehiculo.potencia }} · {{ vehiculo.decada }}
+              </p>
+
+              <button
+                type="button"
+                class="btn btn--primary vehicle-card__cta"
+                (click)="abrirFicha(vehiculo)"
+              >
+                Ver ficha técnica
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</article>
+
+<!-- Diálogo accesible de ficha técnica detallada -->
+@if (vehiculoActivo(); as activo) {
+  <div class="vehicle-modal" (click)="cerrarFicha()">
+    <div
+      class="panel vehicle-modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-vehiculo-titulo"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="vehicle-modal__head">
+        <div class="vehicle-modal__badges">
+          <span class="badge badge--burgundy">Dorsal #{{ activo.dorsal }}</span>
+          <span class="badge">{{ activo.categoria }}</span>
+          <span class="badge badge--leather">{{ activo.decada }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="vehicle-modal__close"
+          aria-label="Cerrar ficha técnica"
+          (click)="cerrarFicha()"
+        >
+          Cerrar ✕
+        </button>
+      </div>
+
+      <h2 id="modal-vehiculo-titulo" class="vehicle-modal__title">
+        {{ activo.marca }} {{ activo.modelo }} ({{ activo.anio }})
+      </h2>
+
+      <div class="vehicle-modal__media">
+        <img
+          class="vehicle-modal__img"
+          [src]="activo.imagen"
+          [alt]="activo.alt"
+          width="800"
+          height="450"
+        />
+      </div>
+
+      <dl class="vehicle-modal__specs">
+        <div class="vehicle-modal__spec">
+          <dt class="vehicle-modal__term">Marca / Modelo</dt>
+          <dd class="vehicle-modal__value">{{ activo.marca }} {{ activo.modelo }}</dd>
+        </div>
+        <div class="vehicle-modal__spec">
+          <dt class="vehicle-modal__term">Año · Década</dt>
+          <dd class="vehicle-modal__value text-mono">{{ activo.anio }} · {{ activo.decada }}</dd>
+        </div>
+        <div class="vehicle-modal__spec">
+          <dt class="vehicle-modal__term">Potencia</dt>
+          <dd class="vehicle-modal__value text-mono">{{ activo.potencia }}</dd>
+        </div>
+        <div class="vehicle-modal__spec">
+          <dt class="vehicle-modal__term">Motor</dt>
+          <dd class="vehicle-modal__value text-mono">{{ activo.motor }}</dd>
+        </div>
+      </dl>
+
+      <div class="vehicle-modal__narrative">
+        <h3 class="vehicle-modal__subtitle">Resumen</h3>
+        <p class="vehicle-modal__text">{{ activo.resumen }}</p>
+
+        <h3 class="vehicle-modal__subtitle">Historial y conservación</h3>
+        <p class="vehicle-modal__text">{{ activo.historial }}</p>
+      </div>
+
+      <div class="vehicle-modal__actions">
+        <a class="btn btn--primary" routerLink="/inscripcion" (click)="cerrarFicha()">
+          Inscribir un vehículo similar
+        </a>
+        <button type="button" class="btn btn--outline" (click)="cerrarFicha()">Cerrar ficha</button>
+      </div>
+    </div>
+  </div>
+}
