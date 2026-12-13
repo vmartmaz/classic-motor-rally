@@ -124,6 +124,7 @@
 }
 
 .receipt__item {
+  min-width: 0;
   padding: $space-sm;
   border-radius: $radius-sm;
   background-color: $color-parchment;
@@ -140,6 +141,7 @@
   font-size: $text-sm;
   font-weight: 600;
   color: $color-racing-green-dark;
+  overflow-wrap: anywhere;
 }
 
 .receipt__timestamp {

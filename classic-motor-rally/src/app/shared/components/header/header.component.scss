@@ -22,6 +22,10 @@
 
   @include tablet {
     flex-wrap: nowrap;
+    gap: $space-md;
+  }
+
+  @include desktop {
     gap: $space-lg;
   }
 }
@@ -149,7 +153,7 @@
   @include tablet {
     flex-direction: row;
     align-items: center;
-    gap: $space-xs;
+    gap: $space-2xs;
   }
 
   @include desktop {
@@ -165,11 +169,16 @@
   font-size: $text-sm;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color $transition-fast, color $transition-fast;
 
   &:hover {
     background-color: $color-racing-green;
     color: $color-surface;
+  }
+
+  @include tablet {
+    padding: $space-xs $space-sm;
   }
 
   @include desktop {
